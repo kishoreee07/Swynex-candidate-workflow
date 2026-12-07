@@ -1,0 +1,6 @@
+input_field,sample_input,output_handling
+application_id,APPLICATION-0001,Preserve as text; unique application identifier
+role,owner / agent / requester,Validate against observed practice values; do not reinterpret
+status,pending / open / closed,Workflow state; transitions defined in workflow_schema.json
+submitted_date,Submitted Date 1..5,Preserve source value as text; source example is not ISO date
+reviewer_role,recruiter / viewer,Permission role: recruiter may transition; viewer read-only (documented assumption)

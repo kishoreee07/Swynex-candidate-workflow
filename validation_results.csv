@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (provided practice-data.csv),All rows contain required fields; IDs unique; role/status/reviewer_role values belong to the supplied practice value sets.,24 rows checked; all required fields populated; IDs unique; all role/status/reviewer_role values valid.,PASS,validation_results.csv; practice-data.csv
+T02,Missing or empty input (synthetic row with blank submitted_date),Reject row because a required field is blank.,Blank submitted_date detected by required-field check.,PASS,validation_results.csv; synthetic test documented in README
+T03,Constraint violation (synthetic unknown role),Reject row because role is outside supplied allowed practice values.,"role='unknown_role' does not match allowed values: owner, agent, requester.",PASS,validation_results.csv; synthetic test documented in README

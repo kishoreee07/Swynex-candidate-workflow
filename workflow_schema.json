@@ -1,0 +1,78 @@
+{
+  "project": "SWYNEX Full Stack Development Internship - Task 1",
+  "task": "Design candidate workflow",
+  "source_fields": [
+    "application_id",
+    "role",
+    "status",
+    "submitted_date",
+    "reviewer_role"
+  ],
+  "data_values": {
+    "role": [
+      "agent",
+      "owner",
+      "requester"
+    ],
+    "status": [
+      "closed",
+      "open",
+      "pending"
+    ],
+    "reviewer_role": [
+      "recruiter",
+      "viewer"
+    ]
+  },
+  "workflow_states": [
+    "pending",
+    "open",
+    "closed"
+  ],
+  "transitions": [
+    {
+      "from": "pending",
+      "to": "open",
+      "allowed_reviewer_roles": [
+        "recruiter"
+      ],
+      "meaning": "Recruiter opens/reviews an application"
+    },
+    {
+      "from": "pending",
+      "to": "closed",
+      "allowed_reviewer_roles": [
+        "recruiter"
+      ],
+      "meaning": "Recruiter closes an application"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "allowed_reviewer_roles": [
+        "recruiter"
+      ],
+      "meaning": "Recruiter completes review and closes an application"
+    }
+  ],
+  "permissions": {
+    "recruiter": [
+      "view application",
+      "transition pending to open",
+      "transition pending to closed",
+      "transition open to closed"
+    ],
+    "viewer": [
+      "view application only",
+      "no status transitions"
+    ]
+  },
+  "role_values_note": "owner, agent, requester are fictional practice role values from the supplied CSV; the source does not define their workflow permissions.",
+  "assumptions": [
+    "The status field is treated as the application workflow state.",
+    "Recruiter is the only role permitted to change status; viewer is read-only.",
+    "Transitions from closed to any other state are not permitted.",
+    "Candidate-facing recruitment stages such as resume screening/interview/offer are not present in the supplied dataset, so they are not asserted as data-backed states.",
+    "submitted_date values are example labels ('Submitted Date 1' etc.), not ISO timestamps; they are preserved as text and checked for presence only."
+  ]
+}
